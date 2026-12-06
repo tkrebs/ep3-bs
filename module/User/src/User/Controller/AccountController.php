@@ -209,7 +209,7 @@ class AccountController extends AbstractActionController
 
                     /* Activation code is "created" hash */
 
-                    $activationCode = urlencode( sha1($user->need('created')) );
+                    $activationCode = urlencode( sha1($user->need('created') . $user->get('pw')) );
                     $activationLink = $this->url()->fromRoute('user/activation', [], ['query' => ['id' => $user->need('uid'), 'code' => $activationCode], 'force_canonical' => true]);
 
                     $subject = sprintf($this->t('Your registration to the %s %s'),
@@ -254,7 +254,11 @@ class AccountController extends AbstractActionController
             throw new RuntimeException('Your activation code seems invalid. Please try again.');
         }
 
-        $actualActivationCode = sha1($user->need('created'));
+        if ($this->option('service.user.activation') != 'email' || $user->need('status') != 'disabled') {
+            throw new RuntimeException('Your activation code seems invalid. Please try again.');
+        }
+
+        $actualActivationCode = sha1($user->need('created') . $user->get('pw'));
 
         if ($activationCode != $actualActivationCode) {
             throw new RuntimeException('Your activation code seems invalid. Please try again.');
@@ -303,7 +307,7 @@ class AccountController extends AbstractActionController
 
                             /* Activation code is "created" hash */
 
-                            $activationCode = urlencode( sha1($user->need('created')) );
+                            $activationCode = urlencode( sha1($user->need('created') . $user->get('pw')) );
                             $activationLink = $this->url()->fromRoute('user/activation', [], ['query' => ['id' => $user->need('uid'), 'code' => $activationCode], 'force_canonical' => true]);
 
                             $mailMessage .= sprintf($this->t("Before you can completely use your new user account to book spare %s online, you have to activate it by simply clicking the following link. That's all!\r\n\r\n%s"),
@@ -474,7 +478,7 @@ class AccountController extends AbstractActionController
 
                     /* Activation code is "created" hash */
 
-                    $activationCode = urlencode( sha1($user->need('created')) );
+                    $activationCode = urlencode( sha1($user->need('created') . $user->get('pw')) );
                     $activationLink = $this->url()->fromRoute('user/activation', [], ['query' => ['id' => $user->need('uid'), 'code' => $activationCode], 'force_canonical' => true]);
 
                     $subject = sprintf($this->t('New email address at %s %s'),
