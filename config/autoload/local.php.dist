@@ -33,6 +33,7 @@ return [
             'de-DE' => 'Deutsch',
 
             // More possible languages:
+            // 'es-ES' => 'Español',
             // 'fr-FR' => 'Français',
             // 'hu-HU' => 'Magyar',
         ],

@@ -2,7 +2,6 @@
 
 namespace Base\View\Helper;
 
-use Zend\I18n\View\Helper\DateFormat;
 use Zend\ServiceManager\FactoryInterface;
 use Zend\ServiceManager\ServiceLocatorInterface;
 
